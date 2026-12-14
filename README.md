@@ -2,9 +2,35 @@
 
 Codex에서 자연어로 Blender 장면을 만들고, MCP를 통해 Blender Python API(`bpy`)로 결과를 확인하는 실험 저장소입니다. 첫 실험에서는 기본 장면을 읽고 물체와 조명을 배치한 뒤, 저장한 파일을 다시 열어 렌더링했습니다.
 
-![회색 바닥 위에 놓인 빨간 구체와 파란 큐브](./blender_mcp_test.png)
+## 미쿠 보행 애니메이션
+
+[영상 보기 또는 다운로드](./miku_walk.mp4) · [애니메이션 장면](./miku_walk.blend) · [정적 모델](./miku_chibi.blend)
+
+[![보행 애니메이션의 114번째 프레임](./miku_walk_preview.png)](./miku_walk.mp4)
+
+Blender 4.5에서 `miku_walk.blend`를 열고 3D 뷰포트에 마우스를 올린 뒤 **Space**를 누르면 6초 동안 12걸음을 걷습니다. 정면 카메라는 캐릭터를 따라 움직입니다. 다시 재생할 때는 첫 위치로 돌아갑니다.
+
+17개 본으로 구성한 리그가 몸통과 머리, 팔다리, 트윈테일을 제어합니다. 발이 닿아 있는 동안에는 바닥 기준 위치를 고정했습니다. 트윈테일은 양쪽을 세 구간씩 나눠 끝으로 갈수록 늦게 흔들리도록 키프레임을 넣었습니다.
+
+### 재현 방법
+
+[모델 생성 코드](./miku_chibi.py)로 만든 정적 모델이 저장소에 포함돼 있습니다. 아래 PowerShell 명령은 이 모델과 [보행 스크립트](./miku_walk.py)를 사용해 별도 폴더에 장면과 미리보기를 생성합니다. 같은 이름의 결과물이 이미 있으면 새 폴더를 지정하세요.
+
+```powershell
+$blender = "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
+& $blender -b .\miku_chibi.blend --python-exit-code 1 -P .\miku_walk.py -- .\rebuild
+```
+
+저장된 장면에서 144프레임 전체를 EEVEE로 렌더링하고 FFmpeg로 무음 MP4를 만들려면 다음 명령을 사용합니다. 출력 해상도는 1024 × 1024이고 초당 24프레임입니다.
+
+```powershell
+& $blender -b .\miku_walk.blend -o "//walk_frames/walk_####" -F PNG -s 1 -e 144 -a
+ffmpeg -n -framerate 24 -start_number 1 -i "walk_frames/walk_%04d.png" -frames:v 144 -c:v libx264 -crf 16 -pix_fmt yuv420p -movflags +faststart walk_render.mp4
+```
 
 ## 테스트 장면 열기
+
+![회색 바닥 위에 놓인 빨간 구체와 파란 큐브](./blender_mcp_test.png)
 
 저장소를 복제하고 Blender에서 [blender_mcp_test.blend](./blender_mcp_test.blend)를 엽니다. 장면을 열고 살펴보는 데는 MCP가 필요하지 않습니다.
 
