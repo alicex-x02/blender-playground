@@ -2,6 +2,17 @@
 
 Codex에서 자연어로 Blender 장면을 만들고, MCP를 통해 Blender Python API(`bpy`)로 결과를 확인하는 실험 저장소입니다. 첫 실험에서는 기본 장면을 읽고 물체와 조명을 배치한 뒤, 저장한 파일을 다시 열어 렌더링했습니다.
 
+## Genesis로 시뮬레이션한 쇠구슬과 젤리
+
+[![쇠구슬이 청록색 젤리 큐브를 누르고 다시 튀어 오르는 모습](./genesis_playground/jelly.gif)](./genesis_playground/jelly.mp4)
+
+[원본 영상](./genesis_playground/jelly.mp4) · [Blender 장면](./genesis_playground/jelly.blend) · [실행 및 재현 방법](./genesis_playground/README.md) · [시뮬레이션 코드](./genesis_playground/simulate.py) · [입자 데이터](./genesis_playground/impact.npz)
+
+WSL에서 Genesis의 CPU 백엔드로 쇠구슬과 젤리 입자 1,728개의 상호작용을 계산했습니다. 구체가 젤리 옆으로 떨어지는 대조군과 비교하면, 충돌 실험에서 젤리 윗면 중앙은 **0.25초에 약 46mm 더 눌렸습니다.** Blender에서는 기록한 좌표로 젤리 표면을 재구성하고 EEVEE로 렌더링했습니다.
+
+- **완성된 장면**은 Blender에서 `jelly.blend`를 열고 **Space**를 눌러 재생합니다. Genesis 설치 없이 볼 수 있습니다.
+- **입자 움직임**은 Windows에서 저장소를 내려받은 뒤 `genesis_playground/open_genesis.cmd`를 더블클릭해 확인합니다. WSL Ubuntu 22.04와 WSLg가 필요합니다.
+
 ## 도미노 연쇄 충돌 실험
 
 경사로를 굴러온 빨간 구체가 첫 도미노를 친 뒤, **71프레임(2.92초)** 에 10번 도미노의 조건만 바꿨습니다. 10번을 제거하면 연쇄가 9번에서 멈췄습니다. 질량을 10배로 늘리면 20개가 모두 쓰러졌고, 마지막 도미노는 원본보다 7프레임(약 0.29초) 늦게 쓰러졌습니다.

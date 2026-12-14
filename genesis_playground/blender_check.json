@@ -1,0 +1,8 @@
+{
+  "frames": 37,
+  "vertices": 728,
+  "surface_max_abs_m": 0.0,
+  "ball_max_abs_m": 0.0,
+  "quaternion_max_abs": 0.0,
+  "rigid_body_world": false
+}
