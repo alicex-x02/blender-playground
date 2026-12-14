@@ -2,6 +2,22 @@
 
 Codex에서 자연어로 Blender 장면을 만들고, MCP를 통해 Blender Python API(`bpy`)로 결과를 확인하는 실험 저장소입니다. 첫 실험에서는 기본 장면을 읽고 물체와 조명을 배치한 뒤, 저장한 파일을 다시 열어 렌더링했습니다.
 
+## 도미노 연쇄 충돌 실험
+
+경사로를 굴러온 빨간 구체가 첫 도미노를 친 뒤, **71프레임(2.92초)** 에 10번 도미노의 조건만 바꿨습니다. 10번을 제거하면 연쇄가 9번에서 멈췄습니다. 질량을 10배로 늘리면 20개가 모두 쓰러졌고, 마지막 도미노는 원본보다 7프레임(약 0.29초) 늦게 쓰러졌습니다.
+
+[9초 비교 영상](./domino_experiment/comparison.mp4) · [실험 보고서와 재현 방법](./domino_experiment/experiment_summary.md) · [프레임별 궤적 데이터](./domino_experiment/trajectories.json) · [Python 코드](./domino_experiment/experiment.py)
+
+[![108프레임에서 쓰러진 도미노는 원본 12개, 제거 조건 9개, 질량 증가 조건 8개입니다.](./domino_experiment/comparison.png)](./domino_experiment/comparison.mp4)
+
+| Blender 장면 | 10번 도미노 조건 | 최종 전도 수 | 마지막 전도 시점 |
+|---|---|---:|---:|
+| [원본](./domino_experiment/original.blend) | 0.32 kg 유지 | 20/20 | 135프레임 |
+| [A · 제거](./domino_experiment/counterfactual_remove.blend) | 충돌과 화면 표시에서 제외 | 9/19 | 91프레임 |
+| [B · 질량 증가](./domino_experiment/counterfactual_mass.blend) | 0.32 kg → 3.20 kg | 20/20 | 142프레임 |
+
+세 장면은 Blender 강체 시뮬레이션으로 계산했고, 개입 전 70프레임의 궤적이 일치했습니다. 수직에서 60° 이상 기울면 쓰러진 것으로 집계했습니다. 표의 파일을 Blender 4.5에서 열고 3D 뷰포트에서 **Space**를 누르면 저장된 시뮬레이션을 바로 재생할 수 있습니다.
+
 ## 미쿠 보행 애니메이션
 
 [영상 보기 또는 다운로드](./miku_walk.mp4) · [애니메이션 장면](./miku_walk.blend) · [정적 모델](./miku_chibi.blend)
